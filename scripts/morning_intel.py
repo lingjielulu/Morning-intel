@@ -17,6 +17,7 @@ import shutil
 import sqlite3
 import sys
 import textwrap
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -81,6 +82,7 @@ class Config:
     lookback_hours: int
     max_items_per_run: int
     final_brief_items: int
+    arxiv_request_delay_seconds: float
     lanes: list[str]
     keywords: dict[str, list[str]]
     negative_keywords: list[str]
@@ -265,6 +267,7 @@ def load_config(path: Path) -> Config:
         lookback_hours=int(raw.get("lookback_hours", 72)),
         max_items_per_run=int(raw.get("max_items_per_run", 30)),
         final_brief_items=int(raw.get("final_brief_items", 8)),
+        arxiv_request_delay_seconds=float(raw.get("arxiv_request_delay_seconds", 3.0)),
         lanes=list(raw.get("lanes", [])),
         keywords={str(k): list(v) for k, v in raw.get("keywords", {}).items()},
         negative_keywords=negative,
@@ -1130,9 +1133,15 @@ def scan(config: Config, with_llm: bool = False) -> Path:
     ensure_dirs(config)
     conn = connect_state(config)
     fetched: list[Item] = []
+    last_arxiv_fetch_at: float | None = None
     for source in config.sources:
         if len(fetched) >= config.max_items_per_run:
             break
+        if source.type == "arxiv" and last_arxiv_fetch_at is not None:
+            delay = config.arxiv_request_delay_seconds
+            elapsed = time.monotonic() - last_arxiv_fetch_at
+            if delay > elapsed:
+                time.sleep(delay - elapsed)
         for item in fetch_source(source, config):
             if len(fetched) >= config.max_items_per_run:
                 break
@@ -1142,6 +1151,8 @@ def scan(config: Config, with_llm: bool = False) -> Path:
             score_item(item, config, duplicate)
             fetched.append(item)
             upsert_item(conn, item)
+        if source.type == "arxiv":
+            last_arxiv_fetch_at = time.monotonic()
     fetched.sort(key=lambda item: (-item.final_score, item.published_at or "", item.title.lower()))
     batch_semantic_score(config, fetched, conn)
     for item in fetched:

@@ -131,6 +131,8 @@ fetch_source(source, config)
 - 禁止自动跳转，避免被白名单 URL 重定向到未配置域名。
 - 不执行 HTML、JS、shell 或远程内容。
 
+arXiv 来源会按 `arxiv_request_delay_seconds` 在连续请求之间等待，降低 HTTP 429 限流概率。
+
 ## SQLite 状态
 
 数据库：

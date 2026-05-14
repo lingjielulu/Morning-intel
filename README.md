@@ -325,6 +325,7 @@ config.json
 - `lookback_hours`：时效性评分窗口。
 - `max_items_per_run`：每次 scan 最多保留多少条。
 - `final_brief_items`：daily brief Top Items 数量。
+- `arxiv_request_delay_seconds`：连续 arXiv 请求之间的等待秒数，用来降低 429 限流概率。
 - `language`：中文输出和 LLM 摘要开关。
 - `keywords`：各 lane 的阅读方向。
 - `negative_keywords`：噪音词和标题党惩罚。

@@ -5,6 +5,7 @@
   "lookback_hours": 72,
   "max_items_per_run": 30,
   "final_brief_items": 8,
+  "arxiv_request_delay_seconds": 3.0,
   "language": {
     "output_language": "zh-CN",
     "keep_original_titles": true,
@@ -189,7 +190,7 @@
       "id": "openhands-releases",
       "name": "OpenHands Releases",
       "type": "github_releases",
-      "url": "https://github.com/All-Hands-AI/OpenHands/releases.atom",
+      "url": "https://github.com/OpenHands/OpenHands/releases.atom",
       "lane": "work",
       "tier": "T0",
       "enabled": true,

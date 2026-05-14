@@ -20,7 +20,8 @@ cp .env.example .env
   "state_db": "knowledge/morning_intel/state.sqlite",
   "lookback_hours": 72,
   "max_items_per_run": 30,
-  "final_brief_items": 8
+  "final_brief_items": 8,
+  "arxiv_request_delay_seconds": 3.0
 }
 ```
 
@@ -32,6 +33,7 @@ cp .env.example .env
 - `lookback_hours`：近期条目的加分窗口。
 - `max_items_per_run`：一次 scan 最多保留多少条。
 - `final_brief_items`：daily brief 中 Top Items 数量。
+- `arxiv_request_delay_seconds`：连续 arXiv 请求之间的等待秒数；如果遇到 HTTP 429，可调大或临时关闭部分 arXiv 来源。
 
 ## 修改阅读方向
 

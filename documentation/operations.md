@@ -203,6 +203,8 @@ python3 scripts/morning_intel.py selftest
 - arXiv `query` 是否有效。
 - 网络是否可用。
 - stderr 中是否有 `fetch_failed` warning。
+- 如果 arXiv 返回 HTTP 429，说明被临时限流；等待一段时间后重试，或把 `arxiv_request_delay_seconds` 调大，或临时关闭部分 arXiv sources。
+- 如果 GitHub 返回 redirect blocked，更新对应 source URL 到重定向后的最终仓库地址，避免自动跟随未配置域名。
 
 ### LLM 没有摘要
 
