@@ -1,0 +1,269 @@
+{
+  "timezone": "America/Los_Angeles",
+  "output_dir": "knowledge/morning_intel",
+  "state_db": "knowledge/morning_intel/state.sqlite",
+  "lookback_hours": 72,
+  "max_items_per_run": 30,
+  "final_brief_items": 8,
+  "language": {
+    "output_language": "zh-CN",
+    "keep_original_titles": true,
+    "keep_original_project_names": true,
+    "include_raw_abstract": true,
+    "chinese_interpretation_mode": "template",
+    "llm_summary_enabled": false
+  },
+  "llm": {
+    "enabled": false,
+    "provider": "deepseek",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-v4-flash",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "max_items_per_run": 5,
+    "min_score": 8.0,
+    "max_input_chars": 1600,
+    "max_output_tokens": 420,
+    "temperature": 0.2,
+    "thinking": "disabled",
+    "timeout_seconds": 25,
+    "search_assist_enabled": false,
+    "summary_enabled": false,
+    "daily_token_budget": 200000,
+    "semantic_scoring_enabled": false,
+    "max_semantic_scoring_tokens": 600
+  },
+  "lanes": [
+    "papers",
+    "classics",
+    "market",
+    "phd",
+    "work"
+  ],
+  "keywords": {
+    "papers": [
+      "AI agents",
+      "language agents",
+      "coding agents",
+      "editing agents",
+      "software engineering agents",
+      "repo-level",
+      "automated program repair",
+      "narrative generation",
+      "game AI",
+      "AI NPC",
+      "agent memory",
+      "long-context",
+      "tool use",
+      "LLM evaluation",
+      "benchmark"
+    ],
+    "classics": [
+      "John von Neumann",
+      "Norbert Wiener",
+      "Qian Xuesen",
+      "Simon Newell",
+      "Minsky",
+      "McCarthy",
+      "Brooks",
+      "Winograd",
+      "Sutton",
+      "Pearl",
+      "cybernetics",
+      "symbolic AI",
+      "reinforcement learning"
+    ],
+    "market": [
+      "AI writing tools",
+      "literature tools",
+      "game AI",
+      "AI NPC",
+      "narrative generation",
+      "coding agents",
+      "editing agents",
+      "developer agents",
+      "competitor",
+      "pricing",
+      "launch"
+    ],
+    "phd": [
+      "PhD",
+      "application",
+      "admission",
+      "openings",
+      "prospective students",
+      "lab",
+      "PI",
+      "research group",
+      "assistantship",
+      "recent papers"
+    ],
+    "work": [
+      "coding agent",
+      "editing agent",
+      "repo-level code editing",
+      "validation report",
+      "schema editing",
+      "structured JSON",
+      "tool permissions",
+      "patch verification",
+      "agent evaluation",
+      "Python interpreter",
+      "story-engine",
+      "AI Town",
+      "NPC memory",
+      "narrative generation"
+    ]
+  },
+  "negative_keywords": [
+    "shocking",
+    "爆炸",
+    "一夜之间",
+    "颠覆",
+    "吊打",
+    "杀疯了",
+    "遥遥领先",
+    "震惊"
+  ],
+  "sources": [
+    {
+      "id": "arxiv-cs-ai",
+      "name": "arXiv cs.AI",
+      "type": "arxiv",
+      "query": "cat:cs.AI",
+      "lane": "papers",
+      "tier": "T1",
+      "enabled": true,
+      "weight": 1.0
+    },
+    {
+      "id": "arxiv-cs-cl",
+      "name": "arXiv cs.CL",
+      "type": "arxiv",
+      "query": "cat:cs.CL",
+      "lane": "papers",
+      "tier": "T1",
+      "enabled": true,
+      "weight": 1.0
+    },
+    {
+      "id": "arxiv-cs-lg",
+      "name": "arXiv cs.LG",
+      "type": "arxiv",
+      "query": "cat:cs.LG",
+      "lane": "papers",
+      "tier": "T1",
+      "enabled": true,
+      "weight": 1.0
+    },
+    {
+      "id": "arxiv-cs-se",
+      "name": "arXiv cs.SE",
+      "type": "arxiv",
+      "query": "cat:cs.SE",
+      "lane": "papers",
+      "tier": "T1",
+      "enabled": true,
+      "weight": 1.0
+    },
+    {
+      "id": "arxiv-language-agents",
+      "name": "arXiv Language Agents Query",
+      "type": "arxiv",
+      "query": "all:\"language agents\" OR all:\"LLM agents\" OR all:\"tool use\"",
+      "lane": "papers",
+      "tier": "T1",
+      "enabled": true,
+      "weight": 1.2
+    },
+    {
+      "id": "arxiv-coding-agents",
+      "name": "arXiv Coding Agents Query",
+      "type": "arxiv",
+      "query": "all:\"coding agents\" OR all:\"software engineering agents\" OR all:\"automated program repair\"",
+      "lane": "work",
+      "tier": "T1",
+      "enabled": true,
+      "weight": 1.3
+    },
+    {
+      "id": "openhands-releases",
+      "name": "OpenHands Releases",
+      "type": "github_releases",
+      "url": "https://github.com/All-Hands-AI/OpenHands/releases.atom",
+      "lane": "work",
+      "tier": "T0",
+      "enabled": true,
+      "weight": 1.2
+    },
+    {
+      "id": "aider-releases",
+      "name": "aider Releases",
+      "type": "github_releases",
+      "url": "https://github.com/Aider-AI/aider/releases.atom",
+      "lane": "work",
+      "tier": "T0",
+      "enabled": true,
+      "weight": 1.1
+    },
+    {
+      "id": "swe-agent-releases",
+      "name": "SWE-agent Releases",
+      "type": "github_releases",
+      "url": "https://github.com/SWE-agent/SWE-agent/releases.atom",
+      "lane": "work",
+      "tier": "T0",
+      "enabled": true,
+      "weight": 1.1
+    },
+    {
+      "id": "opencode-releases-placeholder",
+      "name": "opencode-like Project Releases",
+      "type": "github_releases",
+      "url": "https://github.com/OWNER/REPO/releases.atom",
+      "lane": "work",
+      "tier": "T0",
+      "enabled": false,
+      "weight": 1.0
+    },
+    {
+      "id": "coding-agent-product-blog-placeholder",
+      "name": "Coding Agent Product Blog RSS",
+      "type": "rss",
+      "url": "https://example.com/coding-agent/blog/rss.xml",
+      "lane": "market",
+      "tier": "T0",
+      "enabled": false,
+      "weight": 1.0
+    },
+    {
+      "id": "ai-npc-game-ai-blog-placeholder",
+      "name": "AI NPC / Game AI Product Blog RSS",
+      "type": "rss",
+      "url": "https://example.com/game-ai/blog/rss.xml",
+      "lane": "market",
+      "tier": "T0",
+      "enabled": false,
+      "weight": 1.0
+    },
+    {
+      "id": "lab-pi-page-placeholder",
+      "name": "Lab / PI Page Watch",
+      "type": "static_page",
+      "url": "https://example.edu/lab/prospective-students",
+      "lane": "phd",
+      "tier": "T0",
+      "enabled": false,
+      "weight": 1.0
+    },
+    {
+      "id": "classic-reading-backlog",
+      "name": "Classic Reading Backlog",
+      "type": "static_page",
+      "url": "https://example.com/classics-backlog",
+      "lane": "classics",
+      "tier": "T0",
+      "enabled": false,
+      "weight": 1.0
+    }
+  ]
+}
